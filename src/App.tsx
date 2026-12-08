@@ -5,6 +5,12 @@ import { ArrowRight, Check, Send } from 'lucide-react';
 const TELEGRAM_INVITE_URL = 'https://t.me/+YLQOVbrtAPM2NTBl';
 const DISCLAIMER_URL = 'https://telegra.ph/Disclaimer-11-25-17';
 
+declare global {
+  interface Window {
+    fbq?: (...args: unknown[]) => void;
+  }
+}
+
 const HIGHLIGHTS = [
   'Structured market setups & genuine chart observations',
   'Clear Tamil-language price action & structure study',
@@ -91,6 +97,13 @@ export default function App() {
               href={TELEGRAM_INVITE_URL}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => {
+                if (typeof window.fbq === 'function') {
+                  window.fbq('track', 'Lead', {
+                    content_name: 'BFSS TAMIL Telegram Channel',
+                  });
+                }
+              }}
               className="group w-full min-h-[52px] px-6 py-3.5 rounded-full bg-[#1F93D6] hover:bg-[#1982BF] active:scale-[0.99] text-white font-semibold text-[15px] tracking-[0.01em] inline-flex items-center justify-center gap-2.5 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#11151C] focus-visible:ring-[#35A7E8]"
             >
               <Send className="w-[17px] h-[17px] shrink-0" strokeWidth={2} aria-hidden="true" />
